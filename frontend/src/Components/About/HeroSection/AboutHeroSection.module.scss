@@ -1,0 +1,269 @@
+// @use "src/Styles/mixins" as m;
+
+// .heroSection {
+//   display: flex;
+//   align-items: center;
+//   gap: 60px;
+//   margin-top: 40px;
+// }
+
+// @include m.medium {
+//   .heroSection {
+//     flex-direction: column;
+//   }
+// }
+
+// .content {
+//   width: 720px;
+//   min-width: 500px;
+// }
+
+// @media (max-width: 1600px) {
+//   .content {
+//     width: 525px;
+//   }
+// }
+
+// @include m.large {
+//   .content {
+//     min-width: auto;
+//   }
+// }
+
+// @include m.medium {
+//   .content {
+//     width: 630px;
+//   }
+// }
+
+// @include m.small {
+//   .content {
+//     width: 100%;
+//   }
+// }
+
+// .content>h2 {
+//   font: 600 3.375rem "Inter", sans-serif;
+//   letter-spacing: .06rem;
+//   width: fit-content;
+//   margin-bottom: 40px;
+//   color: #B30000;
+// }
+
+// @include m.large {
+//   .content>h2 {
+//     font-size: 2.5rem;
+//     margin-bottom: 20px;
+//   }
+// }
+
+// @include m.small {
+//   .content>h2 {
+//     font-size: 2rem;
+//   }
+// }
+
+// .content>p {
+//   text-wrap: pretty;
+
+//   &:not(:last-child) {
+//     margin-bottom: 20px;
+//   }
+// }
+
+// @include m.small {
+//   .content>p {
+//     font-size: .9rem;
+//   }
+// }
+
+// .imgHolder {
+//   flex-grow: 1;
+//   aspect-ratio: 22/16;
+//   user-select: none;
+// }
+
+// @media (max-width: 1500px) {
+//   .imgHolder {
+//     aspect-ratio: 26/20;
+//   }
+// }
+
+// @media (max-width: 1300px) {
+//   .imgHolder {
+//     aspect-ratio: 16/20;
+//   }
+// }
+
+// @include m.large {
+//   .imgHolder {
+//     aspect-ratio: 16/18;
+//   }
+// }
+
+// @include m.medium {
+//   .imgHolder {
+//     aspect-ratio: unset;
+//     max-width: 630px;
+//     height: auto;
+//   }
+// }
+
+// @include m.small {
+//   .imgHolder {
+//     max-width: 100%;
+//     aspect-ratio: 22/20;
+//   }
+// }
+
+// @include m.very-small {
+//   .imgHolder {
+//     aspect-ratio: 20/24;
+//   }
+// }
+
+
+@use "src/Styles/mixins" as m;
+
+/* ---------------------------
+   HERO / STORY LAYOUT
+---------------------------- */
+.heroSection {
+  display: flex;
+  align-items: stretch; /* makes image and text share same height on row */
+  gap: 60px;
+  margin-top: 40px;
+
+  /* allow items to wrap so image doesn't collapse on small screens */
+  flex-wrap: wrap;
+}
+
+/* when stacked, center items and reduce gap */
+@include m.medium {
+  .heroSection {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-top: 40px;
+  }
+}
+
+/* ---------------------------
+   TEXT CONTENT
+---------------------------- */
+.content {
+  width: 720px;
+  min-width: 320px;         /* allow the content to shrink on smaller screens */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-top: 30px;         /* small gap above the paragraph area as you wanted */
+}
+
+/* responsive widths */
+@media (max-width: 1600px) {
+  .content {
+    width: 525px;
+  }
+}
+
+@include m.large {
+  .content {
+    min-width: auto;
+  }
+}
+
+@include m.medium {
+  .content {
+    width: 630px;
+    min-width: 0; /* when stacked allow full-width */
+  }
+}
+
+@include m.small {
+  .content {
+    width: 100%;
+    min-width: 0;
+    margin-top: 20px; /* slightly smaller top gap on small screens */
+  }
+}
+
+/* heading & paragraph styles (keeps your styles) */
+.content > h2 {
+  font: 600 3.375rem "Inter", sans-serif;
+  letter-spacing: 0.06rem;
+  width: fit-content;
+  margin-bottom: 40px;
+  color: #B30000;
+}
+
+@include m.large {
+  .content > h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+}
+
+@include m.small {
+  .content > h2 {
+    font-size: 2rem;
+  }
+}
+
+.content > p {
+  text-wrap: pretty;
+
+  &:not(:last-child) {
+    margin-bottom: 20px;
+  }
+}
+
+@include m.small {
+  .content > p {
+    font-size: 0.9rem;
+  }
+}
+
+/* ---------------------------
+   IMAGE HOLDER (responsive + visible)
+---------------------------- */
+.imgHolder {
+  /* let image grow to fill available space next to .content */
+  flex: 1 1 420px;     /* grow, shrink, base width 420px */
+  min-width: 260px;    /* prevents it from collapsing to 0 on narrow widths */
+  border-radius: 14px;
+  overflow: hidden;
+  display: block;
+  align-self: stretch; /* ensure it stretches to the same height as .content */
+}
+
+/* inner image fills holder */
+.imgHolder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* responsive tweaks to keep image visible and stacked nicely */
+@include m.medium {
+  .imgHolder {
+    max-width: 630px;
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;   /* when stacked, behave like a block (don't try to match flex row height) */
+  }
+
+  .imgHolder img {
+    height: auto;
+  }
+}
+
+@include m.small {
+  .imgHolder {
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,179 @@
+// @use "src/Styles/mixins" as m;
+
+// .features {
+//   display: flex;
+//   align-items: center;
+//   margin-bottom: 120px;
+//   gap: 30px;
+// }
+
+// @include m.medium {
+//   .features {
+//     flex-direction: column;
+//     align-items: center;
+//     gap: 40px;
+//   }
+// }
+
+// // Multi language styles
+// @include m.large {
+//   :where([lang=fr], [lang=ru], [lang=hu], [lang=ar]) .features {
+//     flex-direction: column;
+//     align-items: center;
+//   }
+// }
+
+@use "src/Styles/mixins" as m;
+
+/* top spacing + responsive column on medium */
+.features {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* ✅ Center all cards horizontally */
+  margin: 0 auto 20px;
+  gap: 30px;
+  flex-wrap: wrap; /* ✅ helps when window is small but not yet stacked */
+  max-width: 1200px; /* ✅ keeps nice width, centered look */
+}
+
+/* stack column on medium */
+@include m.medium {
+  .features {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    max-width: 600px;
+  }
+}
+
+/* Multi language styles */
+@include m.large {
+  :where([lang=fr], [lang=ru], [lang=hu], [lang=ar]) .features {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* -------------------------------------------------
+   Style direct children (each Feature component)
+   ------------------------------------------------- */
+
+.features > * {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  width: 360px;
+  padding: 40px 30px;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 220px;
+}
+
+/* hover lift */
+.features > *:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Icon circle */
+.features > * .featureIcon,
+.features > * .icon {
+  background: linear-gradient(145deg, #ffcc00, #ff9f00);
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  box-shadow: 0 4px 10px rgba(255, 184, 0, 0.35);
+}
+
+/* Image inside icon */
+.features > * .featureIcon img,
+.features > * .icon img {
+  width: 32px;
+  height: 32px;
+}
+
+/* Title & description */
+.features > * h3,
+.features > * .featureTitle {
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.features > * p,
+.features > * .featureDescription {
+  font-size: 0.98rem;
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* responsive: stack & center on small */
+@include m.medium {
+  .features > * {
+    width: 100%;
+    max-width: 520px;
+    padding: 28px 22px;
+    min-height: auto;
+  }
+
+  .features {
+    gap: 30px;
+  }
+}
+
+/* smallest screens */
+@include m.small {
+  .features {
+    margin-bottom: 20px;
+  }
+
+  .features > * {
+    max-width: 360px;
+  }
+}
+
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto;
+  padding: 60px 20px; /* adjust to reduce white space */
+}
+
+.missionText {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.missionDescription {
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+
+
+.missionBadge {
+  background-color: #B30000; /* saffron/orange tone */
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 999px; /* makes it fully rounded */
+  display: inline-block;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px; /* some space below it */
+}

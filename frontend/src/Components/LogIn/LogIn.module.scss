@@ -1,0 +1,216 @@
+// @use "src/Styles/mixins" as m;
+
+// .LogInPage {
+//   margin-top: 75px;
+//   margin-bottom: 120px;
+// }
+
+// .container {
+//   display: flex;
+//   align-items: center;
+//   margin: 0 auto;
+//   width: var(--container-width);
+// }
+
+// @include m.large {
+//   .container {
+//     flex-direction: column-reverse;
+//   }
+// }
+
+// @include m.medium {
+//   .container {
+//     width: 94%;
+//     margin: 0 auto;
+//   }
+// }
+
+// .imgHolder {
+//   max-width: 805px;
+//   max-height: 781px;
+//   width: 805px;
+//   height: 781px;
+//   border-radius: 0 4px 4px 0;
+//   user-select: none;
+// }
+
+// @include m.large {
+//   .imgHolder {
+//     max-width: 400px;
+//     max-height: none;
+//     width: 400px;
+//     height: auto;
+//     margin-top: 50px;
+//   }
+// }
+
+// @media (max-width: 500px) {
+//   .imgHolder {
+//     width: 100%;
+//     max-width: none;
+//   }
+// }
+
+
+@use "src/Styles/mixins" as m;
+
+/* Page wrapper */
+.LogInPage {
+  margin-top: 60px;
+  margin-bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 40px 0 0;
+  box-sizing: border-box;
+}
+
+/* Main container: 2-column layout */
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch; /* makes image & form equal height */
+  background: #ffffff;
+  width: 100%;
+  max-width: 1100px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  overflow: hidden;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Left image column */
+.imgHolder {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f6f8fb 0%, #eef6f9 100%);
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.imgHolder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .imgHolder:hover img { transform: scale(1.03); }
+}
+
+/* Right form section (wrap your LogInForm in .formSection) */
+.formSection {
+  padding: 56px 72px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+/* If your LogInForm has its own root class, the inner styles will still apply.
+   The .formSection simply gives the same card feel as Signup. */
+
+/* card look for inner form container (the actual form component should be full width) */
+.formSection > * {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Small helpers inside the form can be controlled by your form component,
+   but here are a few nice defaults you can rely on: */
+.formSection .heading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 8px;
+}
+.formSection .sub {
+  color: #666;
+  margin-bottom: 18px;
+}
+
+/* Buttons full width inside the form */
+.formSection .primaryBtn,
+.formSection .oauthBtn {
+  width: 100%;
+}
+
+/* Responsive: stack and center the form — hide image */
+@include m.large {
+  .container {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 18px;
+  }
+
+  .imgHolder {
+    display: none;
+  }
+
+  .formSection {
+    padding: 36px 28px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(6,8,12,0.06);
+  }
+
+  .formSection > * { max-width: 520px; margin: 0 auto; }
+}
+
+/* Tablet / medium */
+@include m.medium {
+  .container {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    width: 92%;
+    padding: 14px;
+  }
+
+  .imgHolder { display: none; }
+
+  .formSection {
+    max-width: 460px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 22px rgba(6,8,12,0.05);
+  }
+}
+
+/* Mobile: compact centered card */
+@include m.small {
+  .LogInPage { padding: 28px 0 40px; }
+
+  .container {
+    display: block;
+    padding: 12px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .imgHolder {
+    display: none !important;
+  }
+
+  .formSection {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px 16px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(6,8,12,0.08);
+    display: block;
+  }
+
+  .formSection > * { width: 100%; }
+}
+

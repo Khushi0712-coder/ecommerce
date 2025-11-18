@@ -1,0 +1,20 @@
+@use "src/Styles/mixins" as m;
+
+.mainSlider {
+  width: auto;
+  height: 344px;
+  user-select: none;
+}
+
+@include m.large {
+  .mainSlider {
+    width: auto;
+    margin-bottom: 40px;
+  }
+}
+
+@include m.medium {
+  .mainSlider {
+    height: 300px;
+  }
+}

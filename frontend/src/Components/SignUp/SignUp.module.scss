@@ -1,0 +1,440 @@
+// @use "src/Styles/mixins" as m;
+
+// .signUpPage {
+//   margin-top: 75px;
+//   margin-bottom: 120px;
+// }
+
+// .container {
+//   display: flex;
+//   align-items: center;
+//   width: var(--container-width);
+//   margin: 0 auto;
+// }
+
+// @include m.large {
+//   .container {
+//     flex-direction: column-reverse;
+//   }
+// }
+
+// @include m.medium {
+//   .container {
+//     width: 94%;
+//     margin: 0 auto;
+//   }
+// }
+
+// .imgHolder {
+//   max-width: 805px;
+//   max-height: 781px;
+//   width: 805px;
+//   height: 781px;
+//   border-radius: 0 4px 4px 0;
+//   user-select: none;
+// }
+
+// @include m.large {
+//   .imgHolder {
+//     max-width: 371px;
+//     max-height: none;
+//     width: 371px;
+//     height: auto;
+//     margin-top: 50px;
+//   }
+// }
+
+// @media (max-width: 500px) {
+//   .imgHolder {
+//     width: 100%;
+//     max-width: none;
+//   }
+// }
+
+
+@use "src/Styles/mixins" as m;
+
+.signUpPage {
+  margin-top: 60px;
+  margin-bottom: 120px;
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+/* --- main container --- */
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: #ffffff;
+  width: 100%;
+  max-width: 1100px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* --- left image section --- */
+.imgHolder {
+  width: 100%;
+  height: 100%;        /* ensure the holder fills the column height */
+  min-height: 560px;   /* desktop minimum */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f6f8fb 0%, #eef6f9 100%);
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  overflow: hidden;
+  padding: 0;          /* remove inner spacing so image can fully cover */
+}
+
+/* make the inner image fill the holder */
+.imgHolder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* key: cover entire area without gaps */
+  object-position: center;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+/* hide image on stacked/mobile layouts (keeps form only) */
+@include m.large {
+  .imgHolder {
+    display: none; /* image hidden when grid stacks at large breakpoint */
+  }
+}
+
+@include m.small {
+  .imgHolder {
+    display: none !important; /* extra safeguard for very small screens */
+  }
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+  .imgHolder:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* --- right form section --- */
+.signUpForm {
+  padding: 60px 80px;
+  width: 100%;
+}
+
+.signUpForm .heading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.signUpForm .sub {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.formGroup input {
+  height: 46px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.formGroup input:focus {
+  border-color: #b30000;
+  box-shadow: 0 0 6px rgba(179, 0, 0, 0.15);
+}
+
+.primaryBtn {
+  background: #b30000;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  height: 48px;
+  font-weight: 600;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(179, 0, 0, 0.25);
+}
+
+.oauthBtn {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-weight: 500;
+  background: #fff;
+  transition: background 0.2s ease;
+}
+
+.oauthBtn:hover {
+  background: #f9f9f9;
+}
+
+.footerText {
+  margin-top: 20px;
+  text-align: center;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.footerText a {
+  color: #b30000;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+/* --- responsive adjustments --- */
+@include m.large {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .signUpForm {
+    padding: 40px 24px;
+  }
+
+  .imgHolder {
+    min-height: 360px;
+  }
+}
+
+@include m.medium {
+  .container {
+    width: 92%;
+  }
+
+  .signUpForm {
+    padding: 32px 20px;
+  }
+
+  .imgHolder {
+    min-height: 300px;
+  }
+}
+
+
+/* Mobile-first polish for SignUp — paste near the bottom of the file */
+@include m.small {
+  /* make container behave like a centered page card */
+  .container {
+    width: 100%;
+    padding: 16px;
+    background: transparent;
+    box-shadow: none; /* container card already present on desktop */
+    border-radius: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* show only the form (image already hidden) and make it look like a card */
+  .signUpForm {
+    width: 100%;
+    max-width: 420px;         /* narrow card feel */
+    margin: 0 auto;
+    padding: 20px 18px;       /* roomy but not huge */
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 10px 26px rgba(6, 8, 12, 0.08);
+  }
+
+  /* bigger friendly heading + good spacing */
+  .signUpForm .heading {
+    font-size: 1.5rem;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    color: #111;
+  }
+
+  .signUpForm .sub {
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    color: #666;
+  }
+
+  /* inputs larger for tap targets */
+  .formGroup input {
+    height: 52px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border-radius: 10px;
+  }
+
+  /* make CTA full width and taller */
+  .primaryBtn {
+    width: 100%;
+    height: 52px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  /* oauth button full width too */
+  .oauthBtn {
+    width: 100%;
+    height: 52px;
+    border-radius: 10px;
+    margin-top: 12px;
+  }
+
+  /* space between fields */
+  .formGroup {
+    margin-bottom: 18px;
+  }
+
+  /* footer links centered and spaced */
+  .footerText {
+    margin-top: 18px;
+    font-size: 0.95rem;
+  }
+
+  /* reduce page padding so card sits nicely */
+  .signUpPage {
+  padding: 40px 0 60px; /* less top, some bottom breathing */
+  margin-bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* form starts closer to top */
+  min-height: auto; /* no forced full height */
+}
+
+}
+
+/* Extra tweak for very small screens (phone portrait) */
+@media (max-width: 360px) {
+  .signUpForm {
+    padding: 16px;
+    max-width: 340px;
+    border-radius: 10px;
+  }
+
+  .signUpForm .heading {
+    font-size: 1.35rem;
+  }
+
+  .formGroup input { height: 48px; }
+  .primaryBtn, .oauthBtn { height: 48px; }
+}
+
+
+/* ---------- responsive: stack and center form when image hidden ---------- */
+@include m.large {
+  .container {
+    grid-template-columns: 1fr; /* stack columns */
+    justify-items: center;      /* center children horizontally */
+    padding: 18px;
+  }
+
+  .imgHolder {
+    display: none;              /* hide image when stacked */
+  }
+
+  .signUpForm {
+    width: 100%;
+    max-width: 520px;           /* centered card width on medium screens */
+    margin: 0 auto;             /* center it */
+    padding: 36px 28px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(6,8,12,0.06);
+  }
+
+  /* ensure form controls fill the card */
+  .formGroup input,
+  .primaryBtn,
+  .oauthBtn {
+    width: 100%;
+  }
+}
+
+@include m.medium {
+  .container {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    width: 92%;
+    padding: 14px;
+  }
+
+  .imgHolder {
+    display: none;
+  }
+
+  .signUpForm {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 22px rgba(6,8,12,0.05);
+  }
+
+  .formGroup input,
+  .primaryBtn,
+  .oauthBtn {
+    width: 100%;
+  }
+}
+
+@include m.small {
+  /* small screens: show only form and make it look like a centered card */
+  .container {
+    display: block;
+    padding: 12px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .imgHolder {
+    display: none !important;
+  }
+
+  .signUpForm {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px 16px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(6,8,12,0.08);
+  }
+
+  .formGroup input {
+    width: 100%;
+  }
+
+  .primaryBtn, .oauthBtn {
+    width: 100%;
+  }
+
+  .signUpPage {
+    padding: 20px 0;
+  }
+}
